@@ -11,22 +11,14 @@ import java.util.Scanner;
 import java.util.Set;
 
 public class Main {
-    private String sessionTitle;
+    private final String sessionTitle;
 
     public Main() {
-        this.sessionTitle = "Лабораторная работа: Обобщённые типы и функциональные методы";
-    }
-
-    public Main(String sessionTitle) {
-        this.sessionTitle = sessionTitle;
+        this.sessionTitle = "Лабораторная работа";
     }
 
     public String getSessionTitle() {
         return sessionTitle;
-    }
-
-    public void setSessionTitle(String sessionTitle) {
-        this.sessionTitle = sessionTitle;
     }
 
     @Override
@@ -36,7 +28,7 @@ public class Main {
                 '}';
     }
 
-    public static void main(String[] args) {
+     static void main(String[] args) {
         Main app = new Main();
         CollectionProcessor processor = new CollectionProcessor();
         Scanner scanner = new Scanner(System.in);
@@ -73,20 +65,19 @@ public class Main {
 
     private static void printMenu() {
         System.out.println("Меню выбора задачи:");
-        System.out.println("  1 — Обобщённая коробка (classes.Box<T>)");
-        System.out.println("  2 — Неизменяемое хранилище без null (classes.Storage<T>)");
-        System.out.println("  3 — Начало отсчёта (3D-точка в classes.Box<? super classes.Point3D>)");
-        System.out.println("  4 — Функция (map)");
-        System.out.println("  5 — Фильтр (filter)");
-        System.out.println("  6 — Сокращение (reduce)");
-        System.out.println("  7 — Коллекционирование (collect)");
+        System.out.println("  1 — Обобщённая коробка");
+        System.out.println("  2 — Неизменяемое хранилище без null");
+        System.out.println("  3 — Начало отсчёта");
+        System.out.println("  4 — Функция");
+        System.out.println("  5 — Фильтр");
+        System.out.println("  6 — Сокращение");
+        System.out.println("  7 — Коллекционирование");
         System.out.println("  0 — Выход");
     }
 
     private static void runCollectTask(Scanner scanner, CollectionProcessor processor) {
-        System.out.println("--- Коллекционирование (collect) ---");
+        System.out.println("--- Коллекционирование ---");
 
-        // 1. Разбить числа на два подсписка: положительные и отрицательные
         List<Integer> numbers = readIntListWithDefault(scanner,
                 "1) Введите целые числа через пробел [Enter для \"1 -3 7\"]: ",
                 Arrays.asList(1, -3, 7));
@@ -94,8 +85,8 @@ public class Main {
                 numbers,
                 () -> {
                     List<List<Integer>> groups = new ArrayList<>();
-                    groups.add(new ArrayList<>()); // индекс 0 — положительные (> 0)
-                    groups.add(new ArrayList<>()); // индекс 1 — отрицательные (< 0)
+                    groups.add(new ArrayList<>());
+                    groups.add(new ArrayList<>());
                     return groups;
                 },
                 (groups, n) -> {
@@ -110,7 +101,6 @@ public class Main {
         System.out.println("Положительные: " + partitionedNumbers.get(0)
                 + ", отрицательные: " + partitionedNumbers.get(1));
 
-        // 2. Разбить строки на подсписки одинаковой длины
         List<String> stringsForGrouping = readStringListWithDefault(scanner,
                 "2) Введите строки через пробел [Enter для \"qwerty asdfg zx qw\"]: ",
                 Arrays.asList("qwerty", "asdfg", "zx", "qw"));
@@ -132,7 +122,6 @@ public class Main {
         System.out.println("Исходный список: " + stringsForGrouping
                 + " -> группы по длине: " + groupedByLength);
 
-        // 3. Вернуть набор без дубликатов (Set)
         List<String> stringsForSet = readStringListWithDefault(scanner,
                 "3) Введите строки через пробел [Enter для \"qwerty asdfg qwerty qw\"]: ",
                 Arrays.asList("qwerty", "asdfg", "qwerty", "qw"));
@@ -206,16 +195,16 @@ public class Main {
     }
 
     private static void runReduceTask(Scanner scanner, CollectionProcessor processor) {
-        System.out.println("--- Сокращение (reduce, безопасно для пустого списка) ---");
+        System.out.println("--- Сокращение ---");
 
         List<String> strings = readStringListWithDefault(scanner,
-                "1) Введите строки через пробел (или 'empty') [Enter для \"qwerty asdfg zx\"]: ",
+                "1) Введите строки через пробел [Enter для \"qwerty asdfg zx\"]: ",
                 Arrays.asList("qwerty", "asdfg", "zx"));
         String concatenated = processor.reduce(strings, (a, b) -> a + b, "");
         System.out.println("Объединённая строка: \"" + concatenated + "\"");
 
         List<Integer> numbers = readIntListWithDefault(scanner,
-                "2) Введите целые числа через пробел (или 'empty') [Enter для \"1 -3 7\"]: ",
+                "2) Введите целые числа через пробел  [Enter для \"1 -3 7\"]: ",
                 Arrays.asList(1, -3, 7));
         Integer sum = processor.reduce(numbers, Integer::sum, 0);
         System.out.println("Сумма элементов: " + sum);
@@ -281,15 +270,15 @@ public class Main {
 
     private static void runStorageTasks(Scanner scanner) {
         System.out.println("--- Неизменяемое хранилище (classes.Storage<T>) ---");
-        System.out.println("Подсказка: чтобы передать null, введите 'null' (без кавычек).");
+
 
         Integer v1 = readNullableInt(scanner,
-                "1) Введите число для Хранилища #1 или 'null' (альтернатива 0): ");
+                "1) Введите число для Хранилища #1 или 'null' (0): ");
         Storage<Integer> storage1 = new Storage<>(v1);
         System.out.println(storage1 + " -> результат: " + extractStorageValue(storage1, 0));
 
         Integer v2 = readNullableInt(scanner,
-                "2) Введите число для Хранилища #2 или 'null' (по условию 99, альтернатива -1): ");
+                "2) Введите число для Хранилища #2 или 'null' (99, альтернатива -1): ");
         Storage<Integer> storage2 = new Storage<>(v2);
         System.out.println(storage2 + " -> результат: " + extractStorageValue(storage2, -1));
 
@@ -299,7 +288,7 @@ public class Main {
         System.out.println(storage3 + " -> результат: " + extractStorageValue(storage3, "default"));
 
         String s4 = readNullableString(scanner,
-                "4) Введите строку для Хранилища #4 или 'null' (по условию \"hello\", альтернатива \"hello world\"): ");
+                "4) Введите строку для Хранилища #4 или 'null' (\"hello\", альтернатива \"hello world\"): ");
         Storage<String> storage4 = new Storage<>(s4);
         System.out.println(storage4 + " -> результат: " + extractStorageValue(storage4, "hello world"));
     }

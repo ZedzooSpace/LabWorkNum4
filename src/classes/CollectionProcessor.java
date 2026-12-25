@@ -15,27 +15,6 @@ public class CollectionProcessor {
         this.operationsCount = 0;
     }
 
-    public CollectionProcessor(String label, int operationsCount) {
-        this.label = label;
-        this.operationsCount = operationsCount;
-    }
-
-    public String getLabel() {
-        return label;
-    }
-
-    public void setLabel(String label) {
-        this.label = label;
-    }
-
-    public int getOperationsCount() {
-        return operationsCount;
-    }
-
-    public void setOperationsCount(int operationsCount) {
-        this.operationsCount = operationsCount;
-    }
-
     public <T, P> List<P> map(List<T> source, FunctionMapper<T, P> mapper) {
         if (source == null || mapper == null) {
             throw new IllegalArgumentException("Список и функция не должны быть null.");
